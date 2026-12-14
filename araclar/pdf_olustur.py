@@ -25,6 +25,8 @@ HAFTALAR = sorted((KOK / "haftalar").glob("[0-9]*.md"))
 ESNEK = KOK / "haftalar" / "esnek-hafta.md"
 CIKTI = KOK / "staj-akilli-yardimci.pdf"
 TANITIM = KOK / "staj-tanitim.pdf"
+# İlk sayfanın başlığı. Başka bir okul kullanacaksa burayı değiştirsin.
+OKUL_ADI = "Arifiye Mesleki ve Teknik Anadolu Lisesi"
 DEPO = (sys.argv[1] if len(sys.argv) > 1 else "https://github.com/KULLANICI/staj-akilli-yardimci").rstrip("/")
 
 
@@ -153,8 +155,8 @@ def tanitim_sayfasi():
     readme = (KOK / "README.md").read_text(encoding="utf-8")
     kurallar = liste_maddeleri(bolumler(readme).get("Yapay zekâ kullanım kuralları", ""))
     return f"""<section class="sayfa tanitim">
-<div class="ust"><div><h1>Akıllı Yardımcı</h1>
-<p class="alt">İşletmede Beceri Eğitimi Yıllık Projesi<br>12. sınıf Bilişim Teknolojileri · Eylül–Haziran · haftada 3 gün</p></div>
+<div class="ust"><div><h1>{html.escape(OKUL_ADI)}</h1>
+<p class="alt"><b>Akıllı Yardımcı</b> · İşletmede Beceri Eğitimi Yıllık Projesi<br>12. sınıf Bilişim Teknolojileri · Eylül–Haziran · haftada 3 gün</p></div>
 <div class="qr buyuk">{qr_svg(DEPO)}</div></div>
 <div class="depo-bant"><span>Haftalık yönergeler ve başlangıç kodları:</span>
 <b>{html.escape(DEPO.removeprefix("https://"))}</b></div>
@@ -221,7 +223,7 @@ table { border-collapse: collapse; width: 100%; }
 .haftalar th { text-align: left; background: #e8eef3; padding: 3px 6px; font-size: 10pt; }
 .not { font-size: 9pt; color: #444; margin: 4px 0; }
 .iki-sutun { display: flex; gap: 14px; } .iki-sutun table { flex: 1; }
-.tanitim { font-size: 9pt; line-height: 1.27; } .tanitim h1 { font-size: 22pt; } .tanitim .alt { font-size: 11pt; margin: 4px 0; }
+.tanitim { font-size: 9pt; line-height: 1.27; } .tanitim h1 { font-size: 17pt; white-space: nowrap; } .tanitim .alt { font-size: 11pt; margin: 4px 0; }
 .tanitim h3 { margin: 6px 0 2px; font-size: 10.5pt; } .tanitim p { margin: 3px 0; } .tanitim ol li { margin: 2px 0; }
 .tanitim .qr.buyuk svg { width: 2.6cm; height: 2.6cm; } .tanitim .haftalar td { font-size: 8.6pt; padding: 0 5px; } .tanitim .haftalar th { font-size: 9pt; padding: 1px 5px; }
 .puan { background: #eef3f7; padding: 6px 10px; }
