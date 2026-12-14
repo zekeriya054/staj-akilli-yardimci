@@ -9,7 +9,7 @@ Kullanım:
     python araclar/pdf_olustur.py https://github.com/KULLANICI/staj-akilli-yardimci
 
 Çıktılar (Google Chrome ya da Chromium gerekir):
-    staj-akilli-yardimci.pdf  kitapçık: kapak, defter şablonu, esnek hafta, 32 hafta
+    staj-akilli-yardimci.pdf  kitapçık: tanıtım sayfası, defter şablonu, esnek hafta, 32 hafta
     staj-tanitim.pdf          tek sayfalık tanıtım: amaç, yapılacaklar, haftalar, kurallar
 """
 import html
@@ -130,22 +130,6 @@ def defter_sablonu():
            f'<p class="bag">Doldurulmuş örnek kayıt: {DEPO}/blob/main/STAJ_DEFTERI_SABLONU.md</p></section>'
 
 
-def kapak():
-    readme = (KOK / "README.md").read_text(encoding="utf-8")
-    kurallar = liste_maddeleri(bolumler(readme).get("Yapay zekâ kullanım kuralları", ""))
-    return f"""<section class="sayfa kapak">
-<div class="ust"><div><h1>Akıllı Yardımcı</h1>
-<p class="alt">İşletmede Beceri Eğitimi Yıllık Projesi<br>12. sınıf Bilişim Teknolojileri · Eylül–Haziran · haftada 3 gün</p></div>
-<div class="qr buyuk">{qr_svg(DEPO)}</div></div>
-<p>Bu kitapçıkta her haftanın amacı, kontrol listesi ve <b>Kendini sına</b> soruları var. Soruları
-haftanın sonunda cevapla. Adım adım yönergeler ve başlangıç kodları GitHub deposunda:</p>
-<p class="depo">{html.escape(DEPO)}</p>
-<h3>Haftalar</h3>{hafta_listesi()}
-<h3>Yapay zekâ kullanım kuralları</h3><ol>{''.join(f'<li>{satir_ici(k)}</li>' for k in kurallar)}</ol>
-<p class="imza">Ad Soyad: ______________________ &nbsp; Sınıf/No: _______ &nbsp; İşletme: ______________________</p>
-</section>"""
-
-
 def hafta_listesi():
     """README'deki tablolardan kısa konu adlarını alır; iki dönemi yan yana iki sütunda gösterir."""
     readme = (KOK / "README.md").read_text(encoding="utf-8")
@@ -164,13 +148,16 @@ def hafta_listesi():
 
 
 def tanitim_sayfasi():
-    """Tek sayfalık tanıtım: öğrencinin amacı ve ne yapması gerektiği."""
+    """Tek sayfalık tanıtım: öğrencinin amacı ve ne yapması gerektiği.
+    Hem ayrı PDF olarak hem de kitapçığın ilk sayfası olarak kullanılır."""
     readme = (KOK / "README.md").read_text(encoding="utf-8")
     kurallar = liste_maddeleri(bolumler(readme).get("Yapay zekâ kullanım kuralları", ""))
     return f"""<section class="sayfa tanitim">
 <div class="ust"><div><h1>Akıllı Yardımcı</h1>
 <p class="alt">İşletmede Beceri Eğitimi Yıllık Projesi<br>12. sınıf Bilişim Teknolojileri · Eylül–Haziran · haftada 3 gün</p></div>
 <div class="qr buyuk">{qr_svg(DEPO)}</div></div>
+<div class="depo-bant"><span>Haftalık yönergeler ve başlangıç kodları:</span>
+<b>{html.escape(DEPO.removeprefix("https://"))}</b></div>
 
 <h3>Bu yılın amacı</h3>
 <p>Staj yaptığın işletmede elle yapılan bir işi kolaylaştıran küçük bir web uygulaması geliştireceksin.
@@ -202,7 +189,6 @@ bir GitHub portfolyosu olacak.</p>
 <h3>Değerlendirme</h3>
 <p class="puan">Staj defteri ve YZ beyanı <b>30</b> · Çalışan uygulama ve commit geçmişi <b>30</b> ·
 Kavramları açıklayabilme <b>20</b> · Sunum ve dokümantasyon <b>20</b></p>
-<p class="bag">Yönergeler ve başlangıç kodları: {html.escape(DEPO)}</p>
 </section>"""
 
 
@@ -232,7 +218,6 @@ table { border-collapse: collapse; width: 100%; }
 .defter th, .defter td { border: 1px solid #555; padding: 4px 6px; vertical-align: top; }
 .defter th { width: 5.2cm; text-align: left; background: #f3f3f3; font-size: 10pt; }
 .defter small { display: block; font-weight: normal; color: #555; font-size: 8pt; }
-.imza { margin-top: 18px; }
 .haftalar th { text-align: left; background: #e8eef3; padding: 3px 6px; font-size: 10pt; }
 .not { font-size: 9pt; color: #444; margin: 4px 0; }
 .iki-sutun { display: flex; gap: 14px; } .iki-sutun table { flex: 1; }
@@ -240,6 +225,9 @@ table { border-collapse: collapse; width: 100%; }
 .tanitim h3 { margin: 6px 0 2px; font-size: 10.5pt; } .tanitim p { margin: 3px 0; } .tanitim ol li { margin: 2px 0; }
 .tanitim .qr.buyuk svg { width: 2.6cm; height: 2.6cm; } .tanitim .haftalar td { font-size: 8.6pt; padding: 0 5px; } .tanitim .haftalar th { font-size: 9pt; padding: 1px 5px; }
 .puan { background: #eef3f7; padding: 6px 10px; }
+.depo-bant { margin: 8px 0 4px; padding: 8px 12px; border: 2px solid #1f5f8b; border-radius: 6px; background: #eef3f7; }
+.depo-bant span { display: block; font-size: 9pt; color: #333; }
+.depo-bant b { font-family: "DejaVu Sans Mono", monospace; font-size: 14pt; color: #1f5f8b; }
 """
 
 
@@ -260,7 +248,7 @@ def pdf_yaz(sayfalar, cikti):
 
 
 def main():
-    pdf_yaz([kapak(), defter_sablonu(), hafta_sayfasi(ESNEK)] + [hafta_sayfasi(d) for d in HAFTALAR], CIKTI)
+    pdf_yaz([tanitim_sayfasi(), defter_sablonu(), hafta_sayfasi(ESNEK)] + [hafta_sayfasi(d) for d in HAFTALAR], CIKTI)
     pdf_yaz([tanitim_sayfasi()], TANITIM)
 
 
