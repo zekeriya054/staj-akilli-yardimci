@@ -35,7 +35,9 @@ Her yönerge aynı düzende: **Amaç → 1., 2., 3. gün adımları → Kontrol 
 Haftalık ritim: **1. gün** öğren ve çalıştır · **2. gün** görevleri yap · **3. gün** dene, tartış, deftere yaz, commit et.
 
 ## Yazdırılabilir kitapçık (PDF)
-Her haftanın amacı, kontrol listesi ve **Kendini sına** soruları (cevap satırlarıyla), kapak ve defter şablonu: 20 sayfa, A4. Her sayfadaki QR kod o haftanın yönergesini açar.
+- `staj-akilli-yardimci.pdf`: her haftanın amacı, kontrol listesi ve **Kendini sına** soruları (cevap satırlarıyla), kapak ve defter şablonu. 20 sayfa, A4. Her sayfadaki QR kod o haftanın yönergesini açar.
+- `staj-tanitim.pdf`: tek sayfalık tanıtım. Öğrencinin amacı, ne yapması gerektiği, haftalar, YZ kuralları ve değerlendirme.
+
 ```bash
 pip install qrcode
 python araclar/pdf_olustur.py https://github.com/zekeriya054/staj-akilli-yardimci

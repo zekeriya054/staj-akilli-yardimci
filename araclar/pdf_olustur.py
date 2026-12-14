@@ -8,7 +8,9 @@ Kullanım:
     pip install qrcode            (isteğe bağlı, QR kod için)
     python araclar/pdf_olustur.py https://github.com/KULLANICI/staj-akilli-yardimci
 
-Çıktı: staj-akilli-yardimci.pdf (Google Chrome ya da Chromium gerekir)
+Çıktılar (Google Chrome ya da Chromium gerekir):
+    staj-akilli-yardimci.pdf  20 sayfalık kitapçık
+    staj-tanitim.pdf          tek sayfalık tanıtım: amaç, yapılacaklar, haftalar, kurallar
 """
 import html
 import re
@@ -21,6 +23,7 @@ from pathlib import Path
 KOK = Path(__file__).resolve().parent.parent
 HAFTALAR = sorted((KOK / "haftalar").glob("*.md"))
 CIKTI = KOK / "staj-akilli-yardimci.pdf"
+TANITIM = KOK / "staj-tanitim.pdf"
 DEPO = (sys.argv[1] if len(sys.argv) > 1 else "https://github.com/KULLANICI/staj-akilli-yardimci").rstrip("/")
 
 
@@ -142,6 +145,60 @@ haftanın sonunda cevapla. Adım adım yönergeler ve başlangıç kodları GitH
 </section>"""
 
 
+def hafta_listesi():
+    satirlar = []
+    for dosya in HAFTALAR:
+        md = dosya.read_text(encoding="utf-8")
+        no, konu = re.match(r"# (\d+)\. Hafta: (.+)", md.splitlines()[0]).groups()
+        satirlar.append(f"<tr><td>{no}</td><td>{satir_ici(konu)}</td></tr>")
+    yari = (len(satirlar) + 1) // 2
+    return (f'<div class="iki-sutun"><table class="haftalar">{"".join(satirlar[:yari])}</table>'
+            f'<table class="haftalar">{"".join(satirlar[yari:])}</table></div>')
+
+
+def tanitim_sayfasi():
+    """Tek sayfalık tanıtım: öğrencinin amacı ve ne yapması gerektiği."""
+    readme = (KOK / "README.md").read_text(encoding="utf-8")
+    kurallar = liste_maddeleri(bolumler(readme).get("Yapay zekâ kullanım kuralları", ""))
+    return f"""<section class="sayfa tanitim">
+<div class="ust"><div><h1>Akıllı Yardımcı</h1>
+<p class="alt">İşletmede Beceri Eğitimi Dönem Projesi<br>12. sınıf Bilişim Teknolojileri · 18 hafta · haftada 3 gün</p></div>
+<div class="qr buyuk">{qr_svg(DEPO)}</div></div>
+
+<h3>Bu dönemin amacı</h3>
+<p>Staj yaptığın işletmede elle yapılan bir işi kolaylaştıran küçük bir web uygulaması geliştireceksin.
+Uygulama kayıtları tutacak, verileri özetleyecek, yapay zekâyla kategori önerecek ve işletmenin
+bilgileriyle müşteri sorularını yanıtlayacak.</p>
+<p>Bu süreçte okulda öğrendiğin Python, web ve veritabanı bilgisini gerçek bir işte kullanacaksın.
+Yapay zekânın nasıl çalıştığını, nerede işe yaradığını ve nerede yanılabileceğini deneyerek öğreneceksin.
+Dönem sonunda elinde çalışan bir uygulama, düzenli bir staj defteri ve özgeçmişine ekleyebileceğin
+bir GitHub portfolyosu olacak.</p>
+
+<h3>Ne yapman gerekiyor?</h3>
+<ol>
+<li><b>İşletmenin işi önce gelir.</b> Usta öğreticinin verdiği işleri yap. Projeyi onunla planladığın zamanlarda yürüt.</li>
+<li><b>Her hafta yönergeyi izle.</b> QR kodu okut, o haftanın yönergesini aç ve adımları sırayla uygula.
+1. gün öğren ve çalıştır, 2. gün görevleri yap, 3. gün dene ve deftere yaz.</li>
+<li><b>Her staj günü defterine kayıt yaz.</b> Ne yaptığını, nasıl yaptığını, hangi sorunu nasıl çözdüğünü ve
+öğrendiğin kavramları kendi cümlelerinle yaz.</li>
+<li><b>Her gün GitHub'a gönder.</b> Gün sonunda en az bir <code>commit</code> yap. Commit geçmişin çalışmanın kanıtıdır.</li>
+<li><b>Haftanın sonunda soruları cevapla.</b> Kitapçıktaki <b>Kendini sına</b> sorularını cevapla. Öğretmenin bu soruları sözlü olarak da sorabilir.</li>
+<li><b>8. haftada ara değerlendirme, 18. haftada sunum</b> yapacaksın.</li>
+</ol>
+
+<h3>Haftalar</h3>
+{hafta_listesi()}
+
+<h3>Yapay zekâ kullanım kuralları</h3>
+<ol class="sik">{''.join(f'<li>{satir_ici(k)}</li>' for k in kurallar)}</ol>
+
+<h3>Değerlendirme</h3>
+<p class="puan">Staj defteri ve YZ beyanı <b>30</b> · Çalışan uygulama ve commit geçmişi <b>30</b> ·
+Kavramları açıklayabilme <b>20</b> · Sunum ve dokümantasyon <b>20</b></p>
+<p class="bag">Yönergeler ve başlangıç kodları: {html.escape(DEPO)}</p>
+</section>"""
+
+
 STIL = """
 @page { size: A4; margin: 14mm 16mm; }
 * { box-sizing: border-box; }
@@ -169,13 +226,17 @@ table { border-collapse: collapse; width: 100%; }
 .defter th { width: 5.2cm; text-align: left; background: #f3f3f3; font-size: 10pt; }
 .defter small { display: block; font-weight: normal; color: #555; font-size: 8pt; }
 .imza { margin-top: 18px; }
+.iki-sutun { display: flex; gap: 14px; } .iki-sutun table { flex: 1; }
+.tanitim { font-size: 9.6pt; line-height: 1.32; } .tanitim h1 { font-size: 24pt; } .tanitim .alt { font-size: 11pt; margin: 4px 0; }
+.tanitim h3 { margin: 8px 0 3px; } .tanitim p { margin: 3px 0; } .tanitim ol li { margin: 2px 0; }
+.tanitim .qr.buyuk svg { width: 3cm; height: 3cm; } .tanitim .haftalar td { font-size: 9.2pt; padding: 1px 5px; }
+.puan { background: #eef3f7; padding: 6px 10px; }
 """
 
 
-def main():
-    govde = [kapak(), defter_sablonu()] + [hafta_sayfasi(d) for d in HAFTALAR]
+def pdf_yaz(sayfalar, cikti):
     belge = f'<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><style>{STIL}</style></head>' \
-            f'<body>{"".join(govde)}</body></html>'
+            f'<body>{"".join(sayfalar)}</body></html>'
     tarayici = next((shutil.which(a) for a in ("google-chrome", "chromium", "chromium-browser", "chrome")
                      if shutil.which(a)), None)
     if not tarayici:
@@ -184,9 +245,14 @@ def main():
         kaynak = Path(gecici) / "kitapcik.html"
         kaynak.write_text(belge, encoding="utf-8")
         subprocess.run([tarayici, "--headless", "--disable-gpu", "--no-pdf-header-footer",
-                        f"--user-data-dir={gecici}/profil", f"--print-to-pdf={CIKTI}", kaynak.as_uri()],
+                        f"--user-data-dir={gecici}/profil", f"--print-to-pdf={cikti}", kaynak.as_uri()],
                        check=True, capture_output=True)
-    print(f"PDF oluşturuldu: {CIKTI}")
+    print(f"PDF oluşturuldu: {cikti}")
+
+
+def main():
+    pdf_yaz([kapak(), defter_sablonu()] + [hafta_sayfasi(d) for d in HAFTALAR], CIKTI)
+    pdf_yaz([tanitim_sayfasi()], TANITIM)
 
 
 if __name__ == "__main__":
