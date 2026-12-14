@@ -156,7 +156,7 @@ def tanitim_sayfasi():
     kurallar = liste_maddeleri(bolumler(readme).get("Yapay zekâ kullanım kuralları", ""))
     return f"""<section class="sayfa tanitim">
 <div class="ust"><div><h1>{html.escape(OKUL_ADI)}</h1>
-<p class="alt"><b>Akıllı Yardımcı</b> · İşletmede Beceri Eğitimi Yıllık Projesi<br>12. sınıf Bilişim Teknolojileri · Eylül–Haziran · haftada 3 gün</p></div>
+<p class="alt">İşletmede Beceri Eğitimi - Proje: <b>Akıllı Yardımcı</b><br>12. sınıf Bilişim Teknolojileri · Eylül–Haziran · haftada 3 gün</p></div>
 <div class="qr buyuk">{qr_svg(DEPO)}</div></div>
 <div class="depo-bant"><span>Haftalık yönergeler ve başlangıç kodları:</span>
 <b>{html.escape(DEPO.removeprefix("https://"))}</b></div>
