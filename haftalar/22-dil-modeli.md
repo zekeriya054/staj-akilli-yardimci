@@ -11,11 +11,11 @@
 
 ## Hazırlık (öğretmenle birlikte, bir kez)
 1. [ollama.com](https://ollama.com) adresinden Ollama'yı kur.
-2. Terminalde: `ollama pull qwen2.5:3b` (yaklaşık 2 GB; okulda önceden indirilebilir)
-3. Dene: `ollama run qwen2.5:3b "Merhaba, kendini tanıt"`
+2. Terminalde: `ollama pull gemma3:4b` (yaklaşık 3,4 GB; okulda önceden indirilebilir)
+3. Dene: `ollama run gemma3:4b "Merhaba, kendini tanıt"`
 4. `pip install requests`
 
-> Bilgisayar zayıfsa öğretmenin daha küçük bir model önerebilir. `taslak_cevap.py` içinde `MODEL` değişkenini ona göre değiştir.
+> Bilgisayar zayıfsa (8 GB RAM'den az ya da cevaplar çok yavaşsa) `gemma3:1b` (~0,8 GB) kullan. Daha hızlıdır ama Türkçe cevapları daha zayıftır. `taslak_cevap.py` içinde `MODEL` değişkenini değiştir.
 
 ## 1. gün: Çalıştır ve oku
 1. `python taslak_cevap.py` → bir müşteri mesajı yaz: "Laptopum açılmıyor, bugün bakabilir misiniz?"

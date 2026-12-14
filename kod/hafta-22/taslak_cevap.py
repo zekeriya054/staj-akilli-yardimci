@@ -2,7 +2,7 @@
 
 Hazırlık (bir kez):
   1) https://ollama.com adresinden Ollama'yı kur.
-  2) Terminalde modeli indir:  ollama pull qwen2.5:3b
+  2) Terminalde modeli indir:  ollama pull gemma3:4b
      (Öğretmenin önerdiği başka bir küçük model de olabilir. Aşağıdaki MODEL'i ona göre değiştir.)
   3) pip install requests
 
@@ -11,7 +11,7 @@ Hazırlık (bir kez):
 import requests
 
 OLLAMA_ADRESI = "http://localhost:11434/api/chat"
-MODEL = "qwen2.5:3b"
+MODEL = "gemma3:4b"
 
 # Sistem promptu: modele "kim olduğunu" ve kurallarını söyler.
 # Müşteri bu kısmı görmez. İşletmene göre düzenle.

@@ -82,7 +82,7 @@ STAJ_DEFTERI_SABLONU.md
 ## Kurulum (öğrenci bilgisayarı)
 1. Python 3.11+ ("Add Python to PATH" işaretli), VS Code (+ Python eklentisi), Git
 2. Haftalara göre: `pip install pandas matplotlib openpyxl flask scikit-learn requests pytest waitress`
-3. 22. haftadan itibaren: [Ollama](https://ollama.com) + `ollama pull qwen2.5:3b` (24. hafta için `ollama pull bge-m3`)
+3. 22. haftadan itibaren: [Ollama](https://ollama.com) + `ollama pull gemma3:4b` (24. hafta için `ollama pull embeddinggemma`)
 
 ## Yapay zekâ kullanım kuralları
 1. **YZ kullanmak serbest, gizlemek yasak.** Her kullanımı defterdeki "YZ kullanım beyanı"na yaz.
@@ -103,6 +103,6 @@ STAJ_DEFTERI_SABLONU.md
 ## Öğretmen için notlar
 - **11. ve 18. hafta** en kritik geçişler. Bu haftalarda öğrencilerle bir kez okulda birlikte çalıştırmak takılmaları azaltır.
 - **Esnek hafta örneği (2026-27):** 1. dönemde 14 Eylül – 22 Ocak arası 18 açık hafta var: 16 konu + 2 esnek. 2. dönemde 8 Şubat – 11 Haziran arası 17 hafta var: 16 konu + 1 esnek. Esnek hafta olarak Kurban Bayramı haftası (17-21 Mayıs) seçilebilir.
-- Ollama modelleri (~2 GB + ~1.2 GB) okul ağında önceden indirilip USB ile dağıtılabilir.
+- Ollama modelleri (`gemma3:4b` ~3,4 GB + `embeddinggemma` ~0,6 GB) okul ağında önceden indirilip USB ile dağıtılabilir.
 - Bulut YZ araçlarının bazıları 18 yaş sınırı ya da veli izni ister. Yerel Ollama ve Teachable Machine hesapsız çalışır.
 - İşletmesi bilişim dışında olan öğrenci aynı yapıyı kendi işine uyarlar: stok, randevu, sipariş… Değişen yalnızca tablo sütunları ve kategoriler.

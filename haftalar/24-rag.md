@@ -15,8 +15,8 @@ Soru ──► 1) Bilgi parçaları arasından soruya en benzer 2 parçayı BUL
 ## Hazırlık
 ```bash
 pip install requests scikit-learn
-ollama pull qwen2.5:3b
-ollama pull bge-m3        # 3. gün için (embedding modeli, ~1.2 GB)
+ollama pull gemma3:4b
+ollama pull embeddinggemma   # 3. gün için (embedding modeli, ~0,6 GB)
 ```
 
 ## 1. gün: Çalıştır, getirme adımını incele

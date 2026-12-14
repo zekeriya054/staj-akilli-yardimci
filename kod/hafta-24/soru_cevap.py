@@ -9,9 +9,9 @@ RAG = Retrieval-Augmented Generation (bilgi getirerek cevap üretme)
 İki benzerlik yöntemi var (YONTEM değişkeniyle seçilir):
   "tfidf"     -> harf parçalarının örtüşmesine bakar. Ek model gerekmez.
   "embedding" -> anlam benzerliğine bakar. Ollama'da embedding modeli gerekir:
-                 ollama pull bge-m3
+                 ollama pull embeddinggemma
 
-Hazırlık:  ollama pull qwen2.5:3b   ve   pip install requests scikit-learn
+Hazırlık:  ollama pull gemma3:4b   ve   pip install requests scikit-learn
 Çalıştırmak için:  python soru_cevap.py
 """
 from pathlib import Path
@@ -22,8 +22,8 @@ from sklearn.metrics.pairwise import cosine_similarity
 
 BILGI_KLASORU = Path(__file__).parent / "bilgi"
 OLLAMA = "http://localhost:11434"
-SOHBET_MODELI = "qwen2.5:3b"
-EMBEDDING_MODELI = "bge-m3"
+SOHBET_MODELI = "gemma3:4b"
+EMBEDDING_MODELI = "embeddinggemma"
 YONTEM = "tfidf"          # GÖREV 3'te "embedding" yapıp karşılaştıracaksın
 KAC_PARCA = 2             # Modele kaç bilgi parçası verilecek
 
