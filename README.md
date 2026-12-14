@@ -38,7 +38,7 @@ Haftalık ritim: **1. gün** öğren ve çalıştır · **2. gün** görevleri y
 Her haftanın amacı, kontrol listesi ve **Kendini sına** soruları (cevap satırlarıyla), kapak ve defter şablonu: 20 sayfa, A4. Her sayfadaki QR kod o haftanın yönergesini açar.
 ```bash
 pip install qrcode
-python araclar/pdf_olustur.py https://github.com/KULLANICI/staj-akilli-yardimci
+python araclar/pdf_olustur.py https://github.com/zekeriya054/staj-akilli-yardimci
 ```
 
 ## Klasörler
