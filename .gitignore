@@ -1,7 +1,11 @@
 servis.db
 __pycache__/
 .venv/
-kod/hafta-04/grafikler/
+kod/hafta-07/grafikler/
 *.joblib
 staj-akilli-yardimci.pdf
 staj-tanitim.pdf
+kod/hafta-08/raporlar/
+kod/hafta-19/tahmin.png
+fisler/
+yedekler/

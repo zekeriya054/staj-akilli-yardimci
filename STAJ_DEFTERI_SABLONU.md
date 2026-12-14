@@ -15,9 +15,9 @@ YZ kullanım beyanı   : Hangi aracı kullandım? Ne sordum (prompt)?
 Usta öğretici imzası :
 ```
 
-## Örnek kayıt (9. hafta, 2. gün)
+## Örnek kayıt (18. hafta, 2. gün)
 
-**Tarih:** 2027-04-07 · 9. hafta · 2. gün
+**Tarih:** 2027-04-07 · 18. hafta · 2. gün
 **Yapılan iş:** Servis şikâyetlerini otomatik sınıflandıran modelin geliştirilmesi
 **Amaç:** Yeni kayıt girilirken kategori seçimini hızlandırmak, işi doğru ustaya yönlendirmek.
 **Kullanılan araçlar:** Python, pandas, scikit-learn, VS Code

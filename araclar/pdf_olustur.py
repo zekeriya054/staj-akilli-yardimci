@@ -9,7 +9,7 @@ Kullanım:
     python araclar/pdf_olustur.py https://github.com/KULLANICI/staj-akilli-yardimci
 
 Çıktılar (Google Chrome ya da Chromium gerekir):
-    staj-akilli-yardimci.pdf  20 sayfalık kitapçık
+    staj-akilli-yardimci.pdf  kitapçık: kapak, defter şablonu, esnek hafta, 32 hafta
     staj-tanitim.pdf          tek sayfalık tanıtım: amaç, yapılacaklar, haftalar, kurallar
 """
 import html
@@ -21,7 +21,8 @@ import tempfile
 from pathlib import Path
 
 KOK = Path(__file__).resolve().parent.parent
-HAFTALAR = sorted((KOK / "haftalar").glob("*.md"))
+HAFTALAR = sorted((KOK / "haftalar").glob("[0-9]*.md"))
+ESNEK = KOK / "haftalar" / "esnek-hafta.md"
 CIKTI = KOK / "staj-akilli-yardimci.pdf"
 TANITIM = KOK / "staj-tanitim.pdf"
 DEPO = (sys.argv[1] if len(sys.argv) > 1 else "https://github.com/KULLANICI/staj-akilli-yardimci").rstrip("/")
@@ -91,6 +92,11 @@ def hafta_sayfasi(dosya):
         p.append('<h3>Bu hafta</h3><ul class="gunler">')
         p += [f"<li>{satir_ici(g)}</li>" for g in gunler]
         p.append("</ul>")
+    yapilacak = liste_maddeleri(b.get("Bu hafta ne yaparsın?", ""))
+    if yapilacak:
+        p.append('<h3>Bu hafta ne yaparsın?</h3><ol>')
+        p += [f"<li>{satir_ici(k)}</li>" for k in yapilacak]
+        p.append("</ol>")
     if kontrol:
         p.append('<h3>Kontrol listesi</h3><ul class="kutu">')
         p += [f"<li>{satir_ici(k)}</li>" for k in kontrol]
@@ -127,33 +133,34 @@ def defter_sablonu():
 def kapak():
     readme = (KOK / "README.md").read_text(encoding="utf-8")
     kurallar = liste_maddeleri(bolumler(readme).get("Yapay zekâ kullanım kuralları", ""))
-    satirlar = []
-    for dosya in HAFTALAR:
-        md = dosya.read_text(encoding="utf-8")
-        no, konu = re.match(r"# (\d+)\. Hafta: (.+)", md.splitlines()[0]).groups()
-        satirlar.append(f"<tr><td>{no}</td><td>{satir_ici(konu)}</td></tr>")
     return f"""<section class="sayfa kapak">
 <div class="ust"><div><h1>Akıllı Yardımcı</h1>
-<p class="alt">İşletmede Beceri Eğitimi Dönem Projesi<br>12. sınıf Bilişim Teknolojileri · 18 hafta</p></div>
+<p class="alt">İşletmede Beceri Eğitimi Yıllık Projesi<br>12. sınıf Bilişim Teknolojileri · Eylül–Haziran · haftada 3 gün</p></div>
 <div class="qr buyuk">{qr_svg(DEPO)}</div></div>
 <p>Bu kitapçıkta her haftanın amacı, kontrol listesi ve <b>Kendini sına</b> soruları var. Soruları
 haftanın sonunda cevapla. Adım adım yönergeler ve başlangıç kodları GitHub deposunda:</p>
 <p class="depo">{html.escape(DEPO)}</p>
-<h3>Haftalar</h3><table class="haftalar">{''.join(satirlar)}</table>
+<h3>Haftalar</h3>{hafta_listesi()}
 <h3>Yapay zekâ kullanım kuralları</h3><ol>{''.join(f'<li>{satir_ici(k)}</li>' for k in kurallar)}</ol>
 <p class="imza">Ad Soyad: ______________________ &nbsp; Sınıf/No: _______ &nbsp; İşletme: ______________________</p>
 </section>"""
 
 
 def hafta_listesi():
-    satirlar = []
-    for dosya in HAFTALAR:
-        md = dosya.read_text(encoding="utf-8")
-        no, konu = re.match(r"# (\d+)\. Hafta: (.+)", md.splitlines()[0]).groups()
-        satirlar.append(f"<tr><td>{no}</td><td>{satir_ici(konu)}</td></tr>")
-    yari = (len(satirlar) + 1) // 2
-    return (f'<div class="iki-sutun"><table class="haftalar">{"".join(satirlar[:yari])}</table>'
-            f'<table class="haftalar">{"".join(satirlar[yari:])}</table></div>')
+    """README'deki tablolardan kısa konu adlarını alır; iki dönemi yan yana iki sütunda gösterir."""
+    readme = (KOK / "README.md").read_text(encoding="utf-8")
+    konular = {int(no): konu.replace("**", "").strip()
+               for no, konu in re.findall(r"^\| \[(\d+)\]\([^)]*\) \| ([^|]+)\|", readme, re.M)}
+
+    def sutun(baslik, ilk, son):
+        satir = "".join(f"<tr><td>{n}</td><td>{satir_ici(konular.get(n, ''))}</td></tr>"
+                        for n in range(ilk, son + 1))
+        return f'<table class="haftalar"><tr><th colspan="2">{baslik}</th></tr>{satir}</table>'
+
+    return (f'<div class="iki-sutun">{sutun("1. dönem: Temeller", 1, 16)}'
+            f'{sutun("2. dönem: Yapay zekâ", 17, 32)}</div>'
+            '<p class="not">Yılda yaklaşık 35 açık hafta var: 32 konu haftası ve 2-4 <b>esnek hafta</b> '
+            '(bayram, kısa hafta, telafi). Esnek haftaları öğretmenin takvime göre belirler.</p>')
 
 
 def tanitim_sayfasi():
@@ -162,16 +169,16 @@ def tanitim_sayfasi():
     kurallar = liste_maddeleri(bolumler(readme).get("Yapay zekâ kullanım kuralları", ""))
     return f"""<section class="sayfa tanitim">
 <div class="ust"><div><h1>Akıllı Yardımcı</h1>
-<p class="alt">İşletmede Beceri Eğitimi Dönem Projesi<br>12. sınıf Bilişim Teknolojileri · 18 hafta · haftada 3 gün</p></div>
+<p class="alt">İşletmede Beceri Eğitimi Yıllık Projesi<br>12. sınıf Bilişim Teknolojileri · Eylül–Haziran · haftada 3 gün</p></div>
 <div class="qr buyuk">{qr_svg(DEPO)}</div></div>
 
-<h3>Bu dönemin amacı</h3>
+<h3>Bu yılın amacı</h3>
 <p>Staj yaptığın işletmede elle yapılan bir işi kolaylaştıran küçük bir web uygulaması geliştireceksin.
 Uygulama kayıtları tutacak, verileri özetleyecek, yapay zekâyla kategori önerecek ve işletmenin
 bilgileriyle müşteri sorularını yanıtlayacak.</p>
 <p>Bu süreçte okulda öğrendiğin Python, web ve veritabanı bilgisini gerçek bir işte kullanacaksın.
 Yapay zekânın nasıl çalıştığını, nerede işe yaradığını ve nerede yanılabileceğini deneyerek öğreneceksin.
-Dönem sonunda elinde çalışan bir uygulama, düzenli bir staj defteri ve özgeçmişine ekleyebileceğin
+Yıl sonunda elinde çalışan bir uygulama, düzenli bir staj defteri ve özgeçmişine ekleyebileceğin
 bir GitHub portfolyosu olacak.</p>
 
 <h3>Ne yapman gerekiyor?</h3>
@@ -183,7 +190,7 @@ bir GitHub portfolyosu olacak.</p>
 öğrendiğin kavramları kendi cümlelerinle yaz.</li>
 <li><b>Her gün GitHub'a gönder.</b> Gün sonunda en az bir <code>commit</code> yap. Commit geçmişin çalışmanın kanıtıdır.</li>
 <li><b>Haftanın sonunda soruları cevapla.</b> Kitapçıktaki <b>Kendini sına</b> sorularını cevapla. Öğretmenin bu soruları sözlü olarak da sorabilir.</li>
-<li><b>8. haftada ara değerlendirme, 18. haftada sunum</b> yapacaksın.</li>
+<li><b>16. haftada 1. dönemin ürününü, 32. haftada bütün yılın ürününü sunacaksın.</b> Esnek haftalarda eksiklerini tamamla.</li>
 </ol>
 
 <h3>Haftalar</h3>
@@ -226,10 +233,12 @@ table { border-collapse: collapse; width: 100%; }
 .defter th { width: 5.2cm; text-align: left; background: #f3f3f3; font-size: 10pt; }
 .defter small { display: block; font-weight: normal; color: #555; font-size: 8pt; }
 .imza { margin-top: 18px; }
+.haftalar th { text-align: left; background: #e8eef3; padding: 3px 6px; font-size: 10pt; }
+.not { font-size: 9pt; color: #444; margin: 4px 0; }
 .iki-sutun { display: flex; gap: 14px; } .iki-sutun table { flex: 1; }
-.tanitim { font-size: 9.6pt; line-height: 1.32; } .tanitim h1 { font-size: 24pt; } .tanitim .alt { font-size: 11pt; margin: 4px 0; }
-.tanitim h3 { margin: 8px 0 3px; } .tanitim p { margin: 3px 0; } .tanitim ol li { margin: 2px 0; }
-.tanitim .qr.buyuk svg { width: 3cm; height: 3cm; } .tanitim .haftalar td { font-size: 9.2pt; padding: 1px 5px; }
+.tanitim { font-size: 9pt; line-height: 1.27; } .tanitim h1 { font-size: 22pt; } .tanitim .alt { font-size: 11pt; margin: 4px 0; }
+.tanitim h3 { margin: 6px 0 2px; font-size: 10.5pt; } .tanitim p { margin: 3px 0; } .tanitim ol li { margin: 2px 0; }
+.tanitim .qr.buyuk svg { width: 2.6cm; height: 2.6cm; } .tanitim .haftalar td { font-size: 8.6pt; padding: 0 5px; } .tanitim .haftalar th { font-size: 9pt; padding: 1px 5px; }
 .puan { background: #eef3f7; padding: 6px 10px; }
 """
 
@@ -251,7 +260,7 @@ def pdf_yaz(sayfalar, cikti):
 
 
 def main():
-    pdf_yaz([kapak(), defter_sablonu()] + [hafta_sayfasi(d) for d in HAFTALAR], CIKTI)
+    pdf_yaz([kapak(), defter_sablonu(), hafta_sayfasi(ESNEK)] + [hafta_sayfasi(d) for d in HAFTALAR], CIKTI)
     pdf_yaz([tanitim_sayfasi()], TANITIM)
 
 

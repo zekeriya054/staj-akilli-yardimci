@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block baslik %}{{ isletme }}{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>{{ isletme }}</h1>
+    <nav>
+      <a href="{{ url_for('ana_sayfa') }}">Ana sayfa</a>
+      <a href="{{ url_for('kayitlar') }}">Servis kayıtları</a>
+      {# 12. haftada buraya "Yeni kayıt" bağlantısı eklenecek #}
+    </nav>
+  </header>
+
+  <main>
+    {% block icerik %}{% endblock %}
+  </main>
+
+  <footer>Akıllı Yardımcı · staj projesi</footer>
+</body>
+</html>
