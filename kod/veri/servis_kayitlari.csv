@@ -1,0 +1,31 @@
+kayit_no,tarih,musteri_kodu,cihaz,sikayet,kategori,ucret,durum
+1,2027-02-01,M001,Dizüstü,Ekran kırık ve görüntü gelmiyor,donanim,2500,teslim
+2,2027-02-01,M002,Masaüstü,Bilgisayar çok yavaş açılıyor,yazilim,600,teslim
+3,2027-02-02,M003,Yazıcı,Kablosuz ağa bağlanmıyor,ag,400,teslim
+4,2027-02-03,M004,Dizüstü,Klavyede bazı tuşlar çalışmıyor,donanim,900,teslim
+5,2027-02-03,M005,Masaüstü,Sürekli reklam penceresi açılıyor virüs olabilir,yazilim,500,teslim
+6,2027-02-04,M001,Modem,İnternet sık sık kopuyor,ag,350,teslim
+7,2027-02-05,M006,Dizüstü,Şarj olmuyor adaptör ısınıyor,donanim,750,teslim
+8,2027-02-05,M007,Masaüstü,Windows güncellemesinden sonra açılmıyor,yazilim,800,teslim
+9,2027-02-08,M008,Tablet,Ekrana dokunma çalışmıyor,donanim,1800,teslim
+10,2027-02-08,M009,Masaüstü,Ofis programı lisans hatası veriyor,yazilim,450,teslim
+11,2027-02-09,M010,Dizüstü,Fan çok ses yapıyor ve ısınıyor,donanim,650,teslim
+12,2027-02-10,M011,Switch,Ofisteki bilgisayarlar birbirini görmüyor,ag,1200,teslim
+13,2027-02-11,M002,Masaüstü,Mavi ekran hatası veriyor,yazilim,700,teslim
+14,2027-02-12,M012,Dizüstü,Hoparlörden ses gelmiyor,donanim,550,teslim
+15,2027-02-15,M013,Yazıcı,Kağıt sıkıştırıyor,donanim,300,teslim
+16,2027-02-15,M014,Masaüstü,E-posta programı mail göndermiyor,yazilim,400,teslim
+17,2027-02-16,M015,Modem,Wi-Fi şifresi unutuldu ağ kurulumu,ag,300,teslim
+18,2027-02-17,M016,Dizüstü,Sabit disk tık tık ses yapıyor,donanim,1500,teslim
+19,2027-02-18,M017,Masaüstü,Dosyalar silindi kurtarma isteniyor,yazilim,1000,teslim
+20,2027-02-19,M003,Dizüstü,Kablosuz ağ kartı ağları bulmuyor,ag,500,teslim
+21,2027-02-22,M018,Masaüstü,Güç düğmesine basınca hiç açılmıyor,donanim,850,teslim
+22,2027-02-23,M019,Dizüstü,Format ve program kurulumu,yazilim,600,teslim
+23,2027-02-24,M020,Kamera,Kayıt cihazı internete bağlanmıyor,ag,700,teslim
+24,2027-02-25,M021,Telefon,Batarya çabuk bitiyor,donanim,1100,teslim
+25,2027-02-26,M022,Masaüstü,Antivirüs süresi dolmuş,yazilim,350,teslim
+26,2027-03-01,M004,Dizüstü,Menteşe kırıldı ekran sallanıyor,donanim,950,islemde
+27,2027-03-01,M023,Masaüstü,Uzak masaüstü bağlantısı kurulamıyor,ag,450,islemde
+28,2027-03-02,M024,Dizüstü,Tarayıcı açılınca donuyor,yazilim,400,islemde
+29,2027-03-02,M025,Yazıcı,Ağdaki bilgisayarlar yazıcıyı görmüyor,ag,400,bekliyor
+30,2027-03-03,M026,Masaüstü,Ekran kartı görüntü vermiyor,donanim,2200,bekliyor

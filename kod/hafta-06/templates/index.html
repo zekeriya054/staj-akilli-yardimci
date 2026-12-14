@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block icerik %}
+  <h2>Hoş geldiniz</h2>
+  <div class="kartlar">
+    <div class="kart">
+      <span class="sayi">{{ ozet["toplam"] }}</span>
+      <span>toplam kayıt</span>
+    </div>
+    <div class="kart">
+      <span class="sayi">{{ ozet["acik"] }}</span>
+      <span>teslim edilmemiş iş</span>
+    </div>
+    <div class="kart">
+      <span class="sayi">{{ ozet["ciro"] }} ₺</span>
+      <span>toplam ücret</span>
+    </div>
+    {# GÖREV 1: "En çok gelen cihaz" için dördüncü bir kart ekle.
+       Önce db.py'de bunu bulan bir SQL sorgusu yazman gerekecek
+       (GROUP BY cihaz ORDER BY COUNT(*) DESC LIMIT 1). #}
+  </div>
+{% endblock %}

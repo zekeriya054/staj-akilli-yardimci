@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block baslik %}Servis kayıtları · {{ isletme }}{% endblock %}
+
+{% block icerik %}
+  <h2>Servis kayıtları</h2>
+
+  {# GÖREV 2: Arama formu. app.py'deki arama kodunu yazınca yorumdan çıkar.
+  <form method="get" class="arama">
+    <input type="text" name="ara" placeholder="Şikâyette ara..." value="{{ request.args.get('ara', '') }}">
+    <button type="submit">Ara</button>
+  </form>
+  #}
+
+  <table>
+    <thead>
+      <tr>
+        <th>No</th><th>Tarih</th><th>Müşteri</th><th>Cihaz</th>
+        <th>Şikâyet</th><th>Kategori</th><th>Ücret</th><th>Durum</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for kayit in kayitlar %}
+        <tr>
+          <td>{{ kayit["kayit_no"] }}</td>
+          <td>{{ kayit["tarih"] }}</td>
+          <td>{{ kayit["musteri_kodu"] }}</td>
+          <td>{{ kayit["cihaz"] }}</td>
+          <td>{{ kayit["sikayet"] }}</td>
+          <td>{{ kayit["kategori"] }}</td>
+          <td>{{ kayit["ucret"] }} ₺</td>
+          <td><span class="durum durum-{{ kayit['durum'] }}">{{ kayit["durum"] }}</span></td>
+        </tr>
+      {% else %}
+        <tr><td colspan="8">Henüz kayıt yok.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p>{{ kayitlar|length }} kayıt listelendi.</p>
+{% endblock %}

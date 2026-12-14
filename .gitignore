@@ -1,0 +1,6 @@
+servis.db
+__pycache__/
+.venv/
+kod/hafta-04/grafikler/
+*.joblib
+staj-akilli-yardimci.pdf
