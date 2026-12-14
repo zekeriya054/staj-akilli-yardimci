@@ -225,9 +225,9 @@ table { border-collapse: collapse; width: 100%; }
 .tanitim h3 { margin: 6px 0 2px; font-size: 10.5pt; } .tanitim p { margin: 3px 0; } .tanitim ol li { margin: 2px 0; }
 .tanitim .qr.buyuk svg { width: 2.6cm; height: 2.6cm; } .tanitim .haftalar td { font-size: 8.6pt; padding: 0 5px; } .tanitim .haftalar th { font-size: 9pt; padding: 1px 5px; }
 .puan { background: #eef3f7; padding: 6px 10px; }
-.depo-bant { margin: 8px 0 4px; padding: 8px 12px; border: 2px solid #1f5f8b; border-radius: 6px; background: #eef3f7; }
-.depo-bant span { display: block; font-size: 9pt; color: #333; }
-.depo-bant b { font-family: "DejaVu Sans Mono", monospace; font-size: 14pt; color: #1f5f8b; }
+.depo-bant { margin: 6px 0 2px; padding: 5px 10px; border: 1px solid #1f5f8b; border-radius: 4px; background: #eef3f7; }
+.depo-bant span { font-size: 9pt; color: #333; margin-right: 6px; }
+.depo-bant b { font-family: "DejaVu Sans Mono", monospace; font-size: 10.5pt; color: #1f5f8b; }
 """
 
 
